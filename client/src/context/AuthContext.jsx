@@ -1,8 +1,10 @@
 
 import React from 'react'
-export const AuthContext =  React.createContext();
+// export const AuthContext =  React.createContext();
 import api from '../utils/axios';
 
+export const AuthContext =  React.createContext();
+export const useAuth = () => React.useContext(AuthContext);
 
 export const AuthProvider =  ({ children }) => {
     const [user, setUser] = React.useState(null);
@@ -10,8 +12,9 @@ export const AuthProvider =  ({ children }) => {
 
     React.useEffect(()=>{
 
+        const token = localStorage.getItem('token');        
         const storedUser = localStorage.getItem('user');
-        if(storedUser){
+        if(storedUser && token){
             setUser(JSON.parse(storedUser));
         }
         setLoading(false);

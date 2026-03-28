@@ -9,6 +9,8 @@ import UserDashboard from './pages/UserDashboard';
 import AdminDashboard from './pages/AdminDashboard';
 import PaymentSuccess from './pages/PaymentSuccess';
 import PaymentFailed from './pages/PaymentFailed';
+import ProtectedRoute from './ProtectedRoute'; 
+
 
 function App() {
     return (
@@ -20,9 +22,14 @@ function App() {
                         <Route path="/" element={<Home />} />
                         <Route path="/events/:id" element={<EventDetail />} />
                         <Route path="/login" element={<Login />} />
+
                         <Route path="/register" element={<Register />} />
-                        <Route path="/dashboard" element={<UserDashboard />} />
-                        <Route path="/admin" element={<AdminDashboard />} />
+                       
+                        <Route path="/dashboard" element={  <ProtectedRoute> <UserDashboard /> </ProtectedRoute>} />
+                        <Route path="/admin" element={  <ProtectedRoute> <AdminDashboard /> </ProtectedRoute>} />
+                     
+                      
+
                         <Route path="/payment-success" element={<PaymentSuccess />} />
                         <Route path="/payment-failed" element={<PaymentFailed />} />
                         <Route path="*" element={<h1 className="text-3xl font-bold text-center mt-20">404 - Page Not Found</h1>} />
